@@ -8,7 +8,8 @@ import { signOut } from '@/lib/store'
 import { asset } from '@/lib/config'
 
 const NAV = [
-  ['/?kategori=produk#katalog', 'Produk'],
+  ['/?kategori=manufaktur#katalog', 'Manufaktur'],
+  ['/?kategori=finance#katalog', 'Finance'],
   ['/?kategori=layanan#katalog', 'Layanan'],
   ['/tentang/', 'Tentang'],
   ['/ulasan/', 'Review'],
