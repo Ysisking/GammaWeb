@@ -8,7 +8,7 @@ export default function ContactIcons({ settings: s, terang = false, label = fals
   const email = s.email || 'gamma.tauf@gmail.com'
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <a href={waLink(s.wa_number, `Halo ${s.owner.nama}, saya ingin bertanya tentang produk di ${s.nama_usaha}.`)} target="_blank" rel="noopener" aria-label="WhatsApp"
+      <a href={waLink(s.wa_number, `Halo Min, saya ingin bertanya tentang produk di ${s.nama_usaha}.`)} target="_blank" rel="noopener" aria-label="WhatsApp"
         className={`${dasar} ${label ? 'px-4' : 'w-11'} bg-[#25D366] text-white hover:bg-[#1EBE5A]`}>
         <WaIcon size={22} />{label && <span className="text-sm font-bold">WhatsApp</span>}
       </a>
