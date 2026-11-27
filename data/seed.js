@@ -43,7 +43,7 @@ export const SEED = {
       ringkas: 'Catat uang usahamu, apa pun jenis bisnisnya.',
       deskripsi: 'Aplikasi web pencatatan keuangan usaha. Pemilik melihat semua cabang dan dasbor, pengurus cabang mengisi rekap harian. Data tersimpan di akun, jadi ganti HP pun rekap tetap ada.',
       fitur: ['Masuk sebagai pemilik usaha atau pengurus cabang', 'Rekap semua cabang dalam satu tempat', 'Tersedia dalam bahasa Indonesia dan Inggris'] },
-    { id: 'seed-p4', slug: 'moneyout', nama: 'MoneyOut', jenis: 'jasa', kategori_id: 'seed-finance', harga: 0, harga_coret: 0, urutan: 4, gambar_url: '/produk-moneyout.jpg', aktif: true, contoh: false,
+    { id: 'seed-p4', slug: 'moneyout', nama: 'MoneyOut', jenis: 'jasa', kategori_id: 'seed-finance', harga: 0, harga_coret: 0, urutan: 4, gambar_url: '/produk-moneyout-v2.jpg', aktif: true, contoh: false,
       link: 'https://moneyout.gamma-tau.workers.dev',
       ringkas: 'Catat pemasukan, pengeluaran, simpanan, dan hutang pribadi dalam satu aplikasi.',
       deskripsi: 'Aplikasi web keuangan pribadi untuk pekerja kantoran, freelancer, sampai mahasiswa. Catat gaji dan penghasilan harian, belanja sehari-hari, tabungan, investasi, hutang-piutang, dan aset. Data Analyst membaca catatanmu lalu memberi kesimpulan, risiko, dan peluang setiap bulan.',
