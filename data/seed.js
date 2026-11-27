@@ -9,7 +9,7 @@ export const SEED = {
     sampul_url: '/sampul-default.jpg',
     foto_profil_url: '/profil-default.jpg',
     wa_number: '6287821130367',
-    email: 'yatufht@gmail.com',
+    email: 'gamma.tauf@gmail.com',
     owner: {
       nama: 'Taufik',
       jabatan: 'Pemilik gammaproject',

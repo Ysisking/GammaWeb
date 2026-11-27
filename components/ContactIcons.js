@@ -5,7 +5,7 @@ import { waLink } from '@/lib/format'
 // Kontak: logo WhatsApp dan ikon email. `terang` untuk dipakai di latar gelap.
 export default function ContactIcons({ settings: s, terang = false, label = false }) {
   const dasar = 'inline-flex h-11 items-center justify-center gap-2 rounded-full transition-colors'
-  const email = s.email || 'yatufht@gmail.com'
+  const email = s.email || 'gamma.tauf@gmail.com'
   return (
     <div className="flex flex-wrap items-center gap-3">
       <a href={waLink(s.wa_number, `Halo ${s.owner.nama}, saya ingin bertanya tentang produk di ${s.nama_usaha}.`)} target="_blank" rel="noopener" aria-label="WhatsApp"
