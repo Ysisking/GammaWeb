@@ -1,12 +1,36 @@
 'use client'
 import { Suspense, useEffect, useState } from 'react'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import Shell from '@/components/Shell'
 import Showcase from '@/components/Showcase'
 import { useSite } from './providers'
 import { loadCategories, loadProducts, loadReviews } from '@/lib/store'
 import { asset } from '@/lib/config'
 import { SEED } from '@/data/seed'
+import { waLink } from '@/lib/format'
+import { ArrowRight, Factory, LayoutGrid, Package, Sparkles, Wallet } from 'lucide-react'
+
+const IKON = { '': LayoutGrid, manufaktur: Factory, finance: Wallet, layanan: Sparkles }
+
+// Tab kategori di dasar hero; tab aktif mengikuti ?kategori= di alamat.
+function KategoriTabs({ categories }) {
+  const kat = useSearchParams().get('kategori') || ''
+  return (
+    <div role="tablist" aria-label="Kategori katalog" className="-mx-5 flex overflow-x-auto [scrollbar-width:none] sm:mx-0">
+      {[{ id: 'semua', slug: '', nama: 'Semua kategori' }, ...categories].map((k) => {
+        const Ikon = IKON[k.slug] || Package
+        const aktif = kat === k.slug
+        return (
+          <Link key={k.id} href={k.slug ? `/?kategori=${k.slug}#katalog` : '/#katalog'} role="tab" aria-selected={aktif}
+            className={`flex flex-none items-center gap-3 px-5 py-4 text-[15px] font-semibold transition-colors sm:px-7 ${aktif ? 'bg-white text-ink' : 'bg-[#EFEFEF] text-ink/70 hover:bg-[#E2E2E2] hover:text-ink'}`}>
+            <Ikon size={22} strokeWidth={1.5} aria-hidden="true" />{k.nama}
+          </Link>
+        )
+      })}
+    </div>
+  )
+}
 
 export default function Home() {
   const { settings: s } = useSite()
@@ -26,33 +50,31 @@ export default function Home() {
   ]
   return (
     <Shell bleed>
-      {/* Hero: foto sampul mengisi sisi kanan dan melebur ke latar hitam lewat gradasi,
-          jadi teks di kiri tetap terbaca dan foto tidak terlihat seperti tempelan. */}
+      {/* Pita pengumuman */}
+      <a href={waLink(s.wa_number, 'Halo gammaproject, saya mau konsultasi dulu.')} target="_blank" rel="noopener noreferrer" className="group block bg-[#3A3A3A] text-white">
+        <div className="wadah flex items-center gap-3 py-3 text-[15px] leading-snug">
+          <ArrowRight size={18} className="flex-none rounded-full border border-white/80 p-[2px]" aria-hidden="true" />
+          <span><span className="uppercase">Konsultasi gratis</span> <span className="text-white/50">|</span> Tanya dulu sebelum order, langsung dengan pemiliknya. <span className="font-bold uppercase underline underline-offset-4 group-hover:no-underline">Chat WhatsApp</span></span>
+        </div>
+      </a>
+
+      {/* Hero: foto sampul selebar layar, digelapkan di kiri agar judul terbaca. */}
       <section className="relative isolate overflow-hidden bg-ink text-white">
-        <img src={asset(s.sampul_url)} alt="" className="absolute inset-y-0 right-0 -z-20 h-full w-full object-cover object-[center_38%] lg:w-[64%]" />
-        {/* Ponsel/tablet: foto jadi latar seluruh hero, digelapkan dari atas ke bawah. */}
-        <div aria-hidden="true" className="absolute inset-0 -z-10 lg:hidden" style={{ background: 'linear-gradient(180deg, rgba(11,11,11,.78) 0%, rgba(11,11,11,.86) 45%, rgba(11,11,11,.97) 100%)' }} />
-        {/* Desktop: hitam pekat di kiri, memudar ke foto di kanan; tepi atas-bawah ikut diredam. */}
-        <div aria-hidden="true" className="absolute inset-0 -z-10 hidden lg:block" style={{ background: 'linear-gradient(90deg, #0B0B0B 0%, #0B0B0B 36%, rgba(11,11,11,.86) 46%, rgba(11,11,11,.45) 62%, rgba(11,11,11,.12) 82%, rgba(11,11,11,.3) 100%), linear-gradient(180deg, rgba(11,11,11,.35) 0%, rgba(11,11,11,0) 22%, rgba(11,11,11,0) 70%, rgba(11,11,11,.75) 100%)' }} />
+        <img src={asset(s.sampul_url)} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_40%]" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10" style={{ background: 'linear-gradient(90deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.78) 34%, rgba(0,0,0,.35) 60%, rgba(0,0,0,.1) 100%)' }} />
+        <div className="wadah flex min-h-[260px] flex-col justify-center py-12 sm:min-h-[300px] lg:min-h-[340px]">
+          <h1 className="max-w-3xl text-[34px] font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[56px]">{s.nama_usaha}</h1>
+          {s.tagline && <p className="mt-4 max-w-2xl text-base font-semibold text-white/85 sm:text-lg">{s.tagline}</p>}
+        </div>
+
+        {/* Tab kategori di dasar hero */}
         <div className="wadah">
-          <div className="flex max-w-xl flex-col justify-center py-14 sm:py-20 lg:min-h-[560px] lg:py-24">
-            <div className="flex items-center gap-3">
-              <img src={asset(s.foto_profil_url)} alt="" className="h-11 w-11 rounded-full border border-white/25 object-cover" />
-              <span className="text-sm font-semibold text-white/80">@{s.username}</span>
-            </div>
-            <h1 className="mt-6 text-[40px] font-extrabold leading-[1.04] tracking-tight sm:text-6xl lg:text-[64px]">{s.nama_usaha}</h1>
-            {s.tagline && <p className="mt-5 text-lg font-semibold leading-snug sm:text-xl">{s.tagline}</p>}
-            <p className="mt-3 text-[15px] leading-relaxed text-white/80">{s.deskripsi}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/#katalog" className="btn-terang">Lihat katalog</Link>
-              <Link href="/tentang/" className="btn-garis-terang">Tentang gammaproject</Link>
-            </div>
-          </div>
+          <Suspense fallback={null}><KategoriTabs categories={categories} /></Suspense>
         </div>
       </section>
 
       {/* Katalog dengan sub-menu */}
-      <section id="katalog" className="scroll-mt-28 py-12 sm:py-16">
+      <section id="katalog" className="scroll-mt-32 py-12 sm:py-16">
         <div className="wadah">
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Produk &amp; layanan</h2>
           <p className="mt-2 max-w-2xl text-[15px] text-ink/70">Buka tampilan asli tiap produk dari tombol di kartunya, atau tekan <b>Order</b> untuk memesan.</p>
