@@ -9,6 +9,7 @@ import { useSite } from '../providers'
 import { loadCategories, loadProduct } from '@/lib/store'
 import { rupiah } from '@/lib/format'
 import { asset } from '@/lib/config'
+import { splitNama } from '@/lib/format'
 
 function Product() {
   const slug = useSearchParams().get('slug')
@@ -25,7 +26,7 @@ function Product() {
       <nav className="text-[13px] text-ink/60" aria-label="Jejak halaman">
         <Link href="/#katalog" className="hover:text-ink hover:underline">Produk &amp; layanan</Link>
         {kat && <> <span aria-hidden="true">/</span> <Link href={`/?kategori=${kat.slug}#katalog`} className="hover:text-ink hover:underline">{kat.nama}</Link></>}
-        <span aria-hidden="true"> /</span> <span className="text-ink">{p.nama}</span>
+        <span aria-hidden="true"> /</span> <span className="text-ink">{splitNama(p.nama).utama}</span>
       </nav>
       <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
         <div className="order-2 lg:order-1">
@@ -42,7 +43,7 @@ function Product() {
         </div>
         <div className="order-1 lg:sticky lg:top-32 lg:order-2 lg:self-start">
           {kat && <div className="eyebrow">{kat.nama}</div>}
-          <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{p.nama}</h1>
+          <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{splitNama(p.nama).utama}{splitNama(p.nama).sub && <span className="mt-1 block text-base font-semibold tracking-normal text-ink/60 sm:text-lg">{splitNama(p.nama).sub}</span>}</h1>
           {p.ringkas && <p className="mt-3 text-[15px] leading-relaxed text-ink/75">{p.ringkas}</p>}
           <div className="mt-5 flex items-baseline gap-2.5 border-y border-garis py-4">
             <span className="text-2xl font-extrabold">{rupiah(p.harga)}</span>

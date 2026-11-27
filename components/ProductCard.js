@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { rupiah } from '@/lib/format'
 import { asset } from '@/lib/config'
+import { splitNama } from '@/lib/format'
 
 // Kartu katalog: gambar, kategori, nama, ringkasan, harga, lalu tombol View Product dan Order.
 export default function ProductCard({ p, kategori }) {
@@ -12,7 +13,7 @@ export default function ProductCard({ p, kategori }) {
       </Link>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         {kategori && <div className="eyebrow">{kategori}</div>}
-        <h3 className="mt-1.5 text-xl font-extrabold tracking-tight"><Link href={detail} className="hover:underline">{p.nama}</Link></h3>
+        <h3 className="mt-1.5 text-xl font-extrabold tracking-tight"><Link href={detail} className="hover:underline">{splitNama(p.nama).utama}</Link>{splitNama(p.nama).sub && <span className="mt-0.5 block text-sm font-semibold tracking-normal text-ink/60">{splitNama(p.nama).sub}</span>}</h3>
         {p.ringkas && <p className="mt-2 text-sm leading-relaxed text-ink/70">{p.ringkas}</p>}
         <div className="mt-4 flex items-baseline gap-2">
           <span className="text-base font-extrabold">{rupiah(p.harga)}</span>
@@ -24,7 +25,7 @@ export default function ProductCard({ p, kategori }) {
             : <Link href={detail} className="btn-outline px-3">Detail</Link>}
           <Link href={`${detail}#order`} className="btn-primary px-3">Order</Link>
         </div>
-        <Link href={detail} className="tautan mt-4 self-start text-sm">Detail {p.nama}</Link>
+        <Link href={detail} className="tautan mt-4 self-start text-sm">Detail {splitNama(p.nama).utama}</Link>
       </div>
     </article>
   )
