@@ -30,7 +30,7 @@ export const SEED = {
   products: [
     { id: 'seed-p5', slug: 'sqmc', nama: 'SQMC (Standard Quality Mutu Controller)', jenis: 'jasa', kategori_id: 'seed-manufaktur', harga: 0, harga_coret: 0, urutan: 1, gambar_url: '/produk-sqmc-v2.jpg', aktif: true, contoh: false,
       link: 'https://sqmc.gamma-tau.workers.dev',
-      ringkas: 'Kendali mutu pabrik dalam satu web: standar produk, peta kendali, MSA, PFMEA, dan NCR/8D.',
+      ringkas: 'Kendali mutu pabrik dalam satu web, mencakup standar produk, peta kendali, MSA, PFMEA, dan NCR/8D.',
       deskripsi: 'Aplikasi web pengendalian mutu untuk industri manufaktur. Masukkan deskripsi produk, SQMC menentukan standar acuan (ISO/SNI/ASTM), toleransi, batas cacat, dan rencana sampling AQL. Data pengukuran diolah menjadi peta kendali ala Minitab lengkap dengan kapabilitas proses, lalu masalah mutu dituntaskan lewat PFMEA, Control Plan, MSA, Pareto, dan laporan 8D.',
       fitur: ['Rekomendasi standar mutu, toleransi, dan batas cacat dari deskripsi produk', 'Peta kendali X̄-R, I-MR, EWMA, CUSUM, P/C/U + Cp/Cpk', 'Gage R&R (MSA), PFMEA Action Priority, Control Plan otomatis', 'NCR & 8D, analisis Pareto, laporan PDF, mode gelap'] },
     { id: 'seed-p1', slug: 'madhura-rekap', nama: 'Madhura Rekap', jenis: 'jasa', kategori_id: 'seed-finance', harga: 0, harga_coret: 0, urutan: 2, gambar_url: '/produk-madhura.jpg', aktif: true, contoh: true,
