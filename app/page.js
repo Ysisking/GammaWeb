@@ -66,12 +66,14 @@ export default function Home() {
           <h1 className="max-w-3xl text-[34px] font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[56px]">{s.nama_usaha}</h1>
           {s.tagline && <p className="mt-4 max-w-2xl text-base font-semibold text-white/85 sm:text-lg">{s.tagline}</p>}
         </div>
+      </section>
 
-        {/* Tab kategori di dasar hero */}
+      {/* Tab kategori: pita sendiri di bawah foto, tidak menutupi hero */}
+      <div className="border-b border-garis bg-[#EFEFEF]">
         <div className="wadah">
           <Suspense fallback={null}><KategoriTabs categories={categories} /></Suspense>
         </div>
-      </section>
+      </div>
 
       {/* Katalog dengan sub-menu */}
       <section id="katalog" className="scroll-mt-32 py-12 sm:py-16">
