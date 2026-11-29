@@ -49,7 +49,7 @@ export const SEED = {
       deskripsi: 'Aplikasi web keuangan pribadi untuk pekerja kantoran, freelancer, sampai mahasiswa. Catat gaji dan penghasilan harian, belanja sehari-hari, tabungan, investasi, hutang-piutang, dan aset. Data Analyst membaca catatanmu lalu memberi kesimpulan, risiko, dan peluang setiap bulan.',
       fitur: ['Banyak dompet: tunai, rekening bank, dan e-wallet', 'Anggaran per kategori dengan sisa jatah per hari', 'Data Analyst: skor kesehatan keuangan dan saran otomatis', 'Kekayaan bersih dari saldo, aset, dan hutang'] },
     { id: 'seed-p3', slug: 'undangan-digital', nama: 'Undangan Digital', jenis: 'jasa', kategori_id: 'seed-layanan', harga: 0, harga_coret: 0, urutan: 5, gambar_url: '/produk-undangan.jpg', aktif: true, contoh: true,
-      link: 'https://undangan-studio-theta.vercel.app/',
+      link: 'https://undangan.gamma-tau.workers.dev/',
       ringkas: 'Undangan pernikahan online dengan banyak pilihan desain dan nama tamu di sampul.',
       deskripsi: 'Pilih desain dari etalase undangan, kirim data acara dan foto, lalu undangan siap dibagikan lewat WhatsApp dengan nama tamu masing-masing.',
       fitur: ['Banyak pilihan desain, dari adat sampai modern', 'Nama tamu otomatis dari link', 'Demo langsung bisa dicoba sebelum memesan'] },
