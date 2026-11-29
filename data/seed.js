@@ -39,7 +39,7 @@ export const SEED = {
       deskripsi: 'Website rekap harian untuk usaha dengan banyak cabang. Pengurus cabang mengisi rekap, pemilik melihat semuanya dari satu dasbor.',
       fitur: ['Rekap harian per cabang', 'Dasbor untuk pemilik usaha', 'Bisa dibuka dari ponsel'] },
     { id: 'seed-p2', slug: 'mycash', nama: 'MyCash', jenis: 'jasa', kategori_id: 'seed-finance', harga: 0, harga_coret: 0, urutan: 3, gambar_url: '/produk-mycash.jpg', aktif: true, contoh: true,
-      link: 'https://mycash-nine.vercel.app',
+      link: 'https://mycash.gamma-tau.workers.dev',
       ringkas: 'Catat uang usahamu, apa pun jenis bisnisnya.',
       deskripsi: 'Aplikasi web pencatatan keuangan usaha. Pemilik melihat semua cabang dan dasbor, pengurus cabang mengisi rekap harian. Data tersimpan di akun, jadi ganti HP pun rekap tetap ada.',
       fitur: ['Masuk sebagai pemilik usaha atau pengurus cabang', 'Rekap semua cabang dalam satu tempat', 'Tersedia dalam bahasa Indonesia dan Inggris'] },
