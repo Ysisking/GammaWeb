@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { rupiah } from '@/lib/format'
 import { asset } from '@/lib/config'
 import { splitNama } from '@/lib/format'
+import { catat } from '@/lib/store'
 
 // Kartu katalog: gambar, kategori, nama, ringkasan, harga, lalu tombol View Product dan Order.
 export default function ProductCard({ p, kategori }) {
@@ -21,9 +22,9 @@ export default function ProductCard({ p, kategori }) {
         </div>
         <div className="mt-auto grid grid-cols-2 gap-2.5 pt-5">
           {p.link
-            ? <a href={p.link} target="_blank" rel="noopener" className="btn-outline whitespace-nowrap px-2">View Product <span aria-hidden="true">↗</span></a>
+            ? <a href={p.link} target="_blank" rel="noopener" onClick={() => catat('klik_produk', p)} className="btn-outline whitespace-nowrap px-2">View Product <span aria-hidden="true">↗</span></a>
             : <Link href={detail} className="btn-outline px-3">Detail</Link>}
-          <Link href={`${detail}#order`} className="btn-primary px-3">Order</Link>
+          <Link href={`${detail}#order`} onClick={() => catat('klik_order', p)} className="btn-primary px-3">Order</Link>
         </div>
         <Link href={detail} className="tautan mt-4 self-start text-sm">Detail {splitNama(p.nama).utama}</Link>
       </div>

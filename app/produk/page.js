@@ -6,7 +6,7 @@ import Shell from '@/components/Shell'
 import Loading from '@/components/Loading'
 import OrderButton from '@/components/OrderButton'
 import { useSite } from '../providers'
-import { loadCategories, loadProduct } from '@/lib/store'
+import { catat, loadCategories, loadProduct } from '@/lib/store'
 import { rupiah } from '@/lib/format'
 import { asset } from '@/lib/config'
 import { splitNama } from '@/lib/format'
@@ -49,7 +49,7 @@ function Product() {
             <span className="text-2xl font-extrabold">{rupiah(p.harga)}</span>
             {p.harga_coret > 0 && <span className="text-sm text-ink/45 line-through">{rupiah(p.harga_coret)}</span>}
           </div>
-          {p.link && <a href={p.link} target="_blank" rel="noopener" className="btn-outline mt-5 w-full">View Product <span aria-hidden="true">↗</span></a>}
+          {p.link && <a href={p.link} target="_blank" rel="noopener" onClick={() => catat('klik_produk', p)} className="btn-outline mt-5 w-full">View Product <span aria-hidden="true">↗</span></a>}
           <div id="order" className="mt-3 scroll-mt-32"><OrderButton product={p} /></div>
         </div>
       </div>

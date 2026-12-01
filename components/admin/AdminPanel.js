@@ -6,12 +6,13 @@ import CategoriesTab from './CategoriesTab'
 import OrdersTab from './OrdersTab'
 import ReviewsTab from './ReviewsTab'
 import PoliciesTab from './PoliciesTab'
+import MonitorTab from './MonitorTab'
 
-const TABS = [['pesanan', 'Pesanan'], ['produk', 'Produk & layanan'], ['kategori', 'Kategori'], ['pengaturan', 'Profil & toko'], ['kebijakan', 'Kebijakan'], ['ulasan', 'Ulasan'], ['berita', 'Berita']]
+const TABS = [['pantau', 'Pemantauan'], ['pesanan', 'Pesanan'], ['produk', 'Produk & layanan'], ['kategori', 'Kategori'], ['pengaturan', 'Profil & toko'], ['kebijakan', 'Kebijakan'], ['ulasan', 'Ulasan'], ['berita', 'Berita']]
 const SEGERA = ['berita']
 
 export default function AdminPanel() {
-  const [tab, setTab] = useState('pesanan')
+  const [tab, setTab] = useState('pantau')
   return (
     <div>
       <div className="eyebrow">Pemilik toko</div>
@@ -25,6 +26,7 @@ export default function AdminPanel() {
         ))}
       </div>
       <div className="mt-7">
+        {tab === 'pantau' && <MonitorTab />}
         {tab === 'pengaturan' && <SettingsTab />}
         {tab === 'produk' && <ProductsTab />}
         {tab === 'kategori' && <CategoriesTab />}
